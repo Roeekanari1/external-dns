@@ -1,0 +1,17 @@
+# --- Git & CI ---
+.git                # Ignore the entire Git history — not needed inside image
+.github             # Ignore GitHub Actions workflows and templates
+
+# --- Dependencies & build artifacts ---
+vendor              # Skip Go vendor folder if present (we download modules inside the container)
+node_modules        # Skip any JS dependencies (in case of docs or UI parts)
+bin                 # Skip compiled binaries (we rebuild clean inside Docker)
+out                 # Skip build outputs or temporary compiled artifacts
+
+# --- Local config / OS clutter ---
+.DS_Store           # macOS system file, useless for builds
+Thumbs.db           # Windows system file
+*.swp               # Vim swap files
+*.log               # Local log files
+
+# --- Documentation &
